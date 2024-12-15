@@ -283,7 +283,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6738261791576188948, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 470333912}
+      addedObject: {fileID: 470333905}
   m_SourcePrefab: {fileID: 100100000, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
 --- !u!1 &189514558
 GameObject:
@@ -425,7 +425,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6738261791576188948, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
   m_PrefabInstance: {fileID: 74732178}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &470333912
+--- !u!114 &470333905
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -440,7 +440,7 @@ MonoBehaviour:
   cameraRig: {fileID: 681331518}
   rotationSpeed: 2
   moveSpeed: 2
-  eventSystem: {fileID: 0}
+  eventSystem: {fileID: 189514560}
 --- !u!1001 &648538577
 PrefabInstance:
   m_ObjectHideFlags: 0
