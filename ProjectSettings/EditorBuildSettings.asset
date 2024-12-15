@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/mainMenu.unity
+    guid: 36d4dc0c70c3ee14280f93ebbe825dc7
+  - enabled: 1
+    path: Assets/Scenes/levelSelect.unity
+    guid: 5fc5d1f3ac7e641f896386017e5260bb
+  - enabled: 1
+    path: Assets/Scenes/InfoScene.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/TutorialScene.unity
+    guid: 16b022e6af9738240b0a29103711efab
+  - enabled: 1
+    path: Assets/Scenes/EndGame.unity
+    guid: af214e766d70442388ac6565beba9084
+  - enabled: 1
+    path: Assets/Scenes/UpdatedTimeTrial.unity
+    guid: 3edd770173901534a8fcaca7904cada6
+  - enabled: 1
+    path: Assets/Scenes/Evaluation.unity
+    guid: 9f237e7c452942040b22fb3bab71eaf3
+  m_configObjects:
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: b171f423cc055431ea93d97da23d6871, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 80720d0ba0c6f4dcba378de56f431f73, type: 2}
