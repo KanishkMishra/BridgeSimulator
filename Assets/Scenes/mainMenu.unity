@@ -38,6 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
+  m_IndirectSpecularColor: {r: 0.24122444, g: 0.35793063, b: 0.4399275, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -179,11 +180,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8033ef4fcce700f4891be6587d170f54, type: 3}
---- !u!1 &67292702 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3944816260589746747, guid: 8705659695b4b4ede992cebd40e73101, type: 3}
-  m_PrefabInstance: {fileID: 4542335211360394955}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &74732178
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -280,10 +276,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 5005680949391028889, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6738261791576188948, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 470333905}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
 --- !u!1 &189514558
 GameObject:
@@ -295,7 +288,7 @@ GameObject:
   m_Component:
   - component: {fileID: 189514561}
   - component: {fileID: 189514560}
-  - component: {fileID: 189514562}
+  - component: {fileID: 189514559}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -303,6 +296,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!114 &189514559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189514558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
+  m_InputActionsPerSecond: 10
+  m_RepeatDelay: 0.5
+  m_ForceModuleActive: 0
 --- !u!114 &189514560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,7 +328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_FirstSelected: {fileID: 67292702}
+  m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &189514561
@@ -333,36 +346,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &189514562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 189514558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_SendPointerHoverToParent: 1
-  m_MoveRepeatDelay: 0.5
-  m_MoveRepeatRate: 0.1
-  m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_DeselectOnBackgroundClick: 1
-  m_PointerBehavior: 0
-  m_CursorLockBehavior: 0
 --- !u!1001 &302114295
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -420,27 +403,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a87603bf0ac46484fb4af4925a51a0dd, type: 3}
---- !u!1 &470333904 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6738261791576188948, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
-  m_PrefabInstance: {fileID: 74732178}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &470333905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 470333904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82f796b9edbd29f49bd56acee0a3abeb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cameraRig: {fileID: 681331518}
-  rotationSpeed: 2
-  moveSpeed: 2
-  eventSystem: {fileID: 189514560}
 --- !u!1001 &648538577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -505,11 +467,6 @@ PrefabInstance:
 --- !u!4 &649070643 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5059720012850858963, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
-  m_PrefabInstance: {fileID: 74732178}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &681331518 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 633738976988084539, guid: d0259406e49234dd8b21993c3735ff22, type: 3}
   m_PrefabInstance: {fileID: 74732178}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1400507037
