@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.24122444, g: 0.35793063, b: 0.4399275, a: 1}
+  m_IndirectSpecularColor: {r: 0.4353081, g: 0.55286515, b: 0.5427146, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2820,7 +2820,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1801719822381293379, guid: 583bc1eb5b12eaa45aba6f5947f59895, type: 3}
       propertyPath: m_text
-      value: Free Inspection
+      value: Time Trial
       objectReference: {fileID: 0}
     - target: {fileID: 1841530706720681349, guid: 583bc1eb5b12eaa45aba6f5947f59895, type: 3}
       propertyPath: m_Enabled
@@ -3008,7 +3008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3687013013263281632, guid: 583bc1eb5b12eaa45aba6f5947f59895, type: 3}
       propertyPath: m_Name
-      value: FreeInspectionbutton
+      value: TimeTrialbutton
       objectReference: {fileID: 0}
     - target: {fileID: 3967388021111206622, guid: 583bc1eb5b12eaa45aba6f5947f59895, type: 3}
       propertyPath: m_Name
