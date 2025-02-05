@@ -14,6 +14,8 @@ public class CountdownTimer : MonoBehaviour
     private Damage[] damages;
 
     public static CountdownTimer instance;
+    public Leaderboard leaderboard;
+
     // Start is called before the first frame update
     private void Awake()
     {
@@ -50,6 +52,24 @@ public class CountdownTimer : MonoBehaviour
                     PlayerPrefs.SetInt(damage.GetDamageName(), Score.instance.GetScore(damage));
                 }
                 SceneManager.LoadSceneAsync("EndGame");
+            }
+
+            if (leaderboard != null)
+            {
+                bool completed = true;
+                foreach (Damage damage in damages)
+                {
+                    if (Score.instance.GetScore(damage) != damage.GetTotalAmount())
+                    {
+                        completed = false;
+                    }
+                }
+
+                if (completed)
+                {
+                    leaderboard.SaveScores(timeRemaining, "PLACHOLDER");
+                    timeRemaining = 0;
+                }
             }
         }
     }

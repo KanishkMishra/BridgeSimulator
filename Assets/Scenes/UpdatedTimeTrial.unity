@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.43664217, g: 0.5542473, b: 0.54340297, a: 1}
+  m_IndirectSpecularColor: {r: 0.43648908, g: 0.5540503, b: 0.5433495, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -64823,6 +64823,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4926590348258076873}
     - target: {fileID: 2174122282000946809, guid: 17ba2dcbca35c48de921165e828b08dd, type: 3}
+      propertyPath: leaderboard
+      value: 
+      objectReference: {fileID: 8762624086002005049}
+    - target: {fileID: 2174122282000946809, guid: 17ba2dcbca35c48de921165e828b08dd, type: 3}
       propertyPath: startTimeInSeconds
       value: 600
       objectReference: {fileID: 0}
@@ -64949,7 +64953,6 @@ MonoBehaviour:
   - {fileID: 1976856803}
   - {fileID: 1843059741}
   - {fileID: 1694578640}
-  saveScore: {fileID: 8762624086002005048}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
