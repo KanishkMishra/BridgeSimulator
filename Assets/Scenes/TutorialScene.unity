@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.43500605, g: 0.5523967, b: 0.5425801, a: 1}
+  m_IndirectSpecularColor: {r: 0.4363529, g: 0.553981, b: 0.5432589, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -3937,7 +3937,8 @@ PrefabInstance:
     - target: {fileID: 798096000640581610, guid: cf2fb3a9d39ce5e41926d6f581348d07, type: 3}
       propertyPath: m_text
       value: Go to the level select menu to choose gameplay mode. You can freely
-        explore the bridge or test yourself with Time Trial mode
+        explore the bridge behind you or test yourself with Inspection, Time Trial
+        and Evaluation mode
       objectReference: {fileID: 0}
     - target: {fileID: 798096000640581610, guid: cf2fb3a9d39ce5e41926d6f581348d07, type: 3}
       propertyPath: m_Enabled
