@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/Scenes/UpdatedTimeTrial.unity
     guid: 3edd770173901534a8fcaca7904cada6
   - enabled: 1
+    path: Assets/Scenes/TrueTimeTrial.unity
+    guid: 60f4abbe4142be24e9f6b5e89a824732
+  - enabled: 1
     path: Assets/Scenes/Evaluation.unity
     guid: 9f237e7c452942040b22fb3bab71eaf3
   m_configObjects:

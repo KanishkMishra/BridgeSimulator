@@ -53,6 +53,11 @@ public class ButtonController : MonoBehaviour
         SceneManager.LoadSceneAsync("UpdatedTimeTrial");
     }
 
+    public void onFullTimeTrial()
+    {
+        SceneManager.LoadSceneAsync("TrueTimeTrial");
+    }
+
     public void OnEvaluation()
     {
         SceneManager.LoadSceneAsync("Evaluation");

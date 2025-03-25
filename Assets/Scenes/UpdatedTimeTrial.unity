@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.43648908, g: 0.5540503, b: 0.5433495, a: 1}
+  m_IndirectSpecularColor: {r: 0.4372431, g: 0.55475366, b: 0.5437521, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -157,11 +157,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2754550181031886618, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754550181031886618, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754550181031886618, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_SizeDelta.x
@@ -169,19 +169,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2754550181031886618, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 8
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754550181031886618, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2754550181760957830, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
+      propertyPath: m_text
+      value: Time Elapsed
+      objectReference: {fileID: 0}
     - target: {fileID: 2754550181760957881, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754550181760957881, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754550181760957881, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_SizeDelta.x
@@ -245,11 +249,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2754550182402878065, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754550182402878065, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2754550182402878065, guid: a54b30c47efbc4444a5f08e2a1cc04bc, type: 3}
       propertyPath: m_SizeDelta.x
@@ -64941,6 +64945,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3620c2019b254984caa0361eba072a33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  GameMode: Standard
   nameText:
   - {fileID: 1044629554}
   - {fileID: 1367846172}

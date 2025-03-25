@@ -13,6 +13,8 @@ public class CountUpTimer : MonoBehaviour
     private Damage[] damages;
 
     public static CountUpTimer instance;
+    public TimeLeaderboard leaderboard;
+    public int TargetScore = 10;
 
     // Start is called before the first frame update
     private void Awake()
@@ -44,6 +46,26 @@ public class CountUpTimer : MonoBehaviour
             if (timeElapsed >= maxTimeInSeconds)
             {
                 EndGame();
+            }
+
+            if (leaderboard != null)
+            {
+                //bool completed = true;
+                int totalScore = 0;
+                foreach (Damage damage in damages)
+                {
+                    /*if (Score.instance.GetScore(damage) != damage.GetTotalAmount())
+                    {
+                        completed = false;
+                    }*/
+                    totalScore += Score.instance.GetScore(damage);
+                }
+
+                if (totalScore >= TargetScore)
+                {
+                    leaderboard.SaveScores(timeElapsed, "PLACEHOLDER");
+                    EndGame();
+                }
             }
         }
     }

@@ -42,19 +42,30 @@ public class CountdownTimer : MonoBehaviour
     {
         if (isRunning)
         {
+            Debug.Log("timeRemaining: "+timeRemaining);
             timeRemaining -= Time.deltaTime;
             if (timeRemaining <= 0)
             {
+                int totalScore = 0;
                 timeRemaining = 0;
                 isRunning = false;
                 foreach (Damage damage in damages)
                 {
                     PlayerPrefs.SetInt(damage.GetDamageName(), Score.instance.GetScore(damage));
+                    totalScore += Score.instance.GetScore(damage);
                 }
+
+                Debug.Log("Leaderboard: "+(leaderboard != null)+", Score: "+ totalScore);
+
+                if (leaderboard != null)
+                {
+                    leaderboard.SaveScores(totalScore, "PLACEHOLDER");
+                }
+
                 SceneManager.LoadSceneAsync("EndGame");
             }
 
-            if (leaderboard != null)
+            /*if (leaderboard != null)
             {
                 bool completed = true;
                 foreach (Damage damage in damages)
@@ -67,10 +78,10 @@ public class CountdownTimer : MonoBehaviour
 
                 if (completed)
                 {
-                    leaderboard.SaveScores(timeRemaining, "PLACHOLDER");
+                    leaderboard.SaveScores(startTimeInSeconds - timeRemaining, "PLACEHOLDER");
                     timeRemaining = 0;
                 }
-            }
+            }*/
         }
     }
 
