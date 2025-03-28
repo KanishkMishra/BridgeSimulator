@@ -742,6 +742,10 @@ public class LocomotionTeleport : MonoBehaviour
         {
             EnterStateTeleporting();
         }
+        if (teleportSFX != null)
+        {
+            teleportSFX.Play(); 
+        }
 
         // If a handler sets this, it needs to clear it when the transition completes.
         while (IsTransitioning)
@@ -787,10 +791,12 @@ public class LocomotionTeleport : MonoBehaviour
         LogState("PostTeleportState: End");
 
         DeactivateDestination();
+       
 
         // Wait until the next frame to proceed to the next state's coroutine.
         yield return null;
 
+        
         StartCoroutine(ReadyStateCoroutine());
     }
 
@@ -826,10 +832,7 @@ public class LocomotionTeleport : MonoBehaviour
         destRotation =
  destRotation * Quaternion.Euler(0, -LocomotionController.CameraRig.trackingSpace.localEulerAngles.y, 0);
 #endif
-        if (teleportSFX != null)
-        {
-            teleportSFX.Play();
-        }
+       
 
         if (Teleported != null)
         {
