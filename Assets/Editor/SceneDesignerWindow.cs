@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEditor.SceneManagement;
 
-public class DamageDesignerWindow : EditorWindow
+public class SceneDesignerWindow : EditorWindow
 {
     private int selectedSceneIndex = 0;
     private string[] scenePaths;
@@ -20,11 +20,18 @@ public class DamageDesignerWindow : EditorWindow
     private List<GameObject> bridgeOptions = new List<GameObject>();
     private string[] bridgeNames;
 
-    [MenuItem("Window/Damage Designer")]
+    private bool enableSkyManager = false;
+    private GameObject skyManager;
+    private int selectedSkyboxIndex = -1;
+    private Material[] skyboxMaterials;
+    private string[] skyboxNames;
+    private float skySpeed = 0.5f;
+
+    [MenuItem("Window/Scene Designer")]
     static void OpenWindow()
     {
-        DamageDesignerWindow window = (DamageDesignerWindow)GetWindow(typeof(DamageDesignerWindow));
-        window.minSize = new Vector2(600, 300);
+        SceneDesignerWindow window = (SceneDesignerWindow)GetWindow(typeof(SceneDesignerWindow));
+        window.minSize = new Vector2(600, 400);
         window.Show();
     }
 
@@ -33,6 +40,7 @@ public class DamageDesignerWindow : EditorWindow
         LoadScenes();
         LoadPrefabs();
         LoadBridges();
+        LoadSkyboxMaterials();
         UpdateLoadedScene();
         EditorSceneManager.sceneOpened += OnSceneOpened;
     }
@@ -59,7 +67,7 @@ public class DamageDesignerWindow : EditorWindow
         }
 
         bool sceneIsLoaded = IsSelectedSceneLoaded();
-        GUI.enabled = sceneIsLoaded; // Enable only when the scene is loaded
+        GUI.enabled = sceneIsLoaded;
 
         GUILayout.Space(10);
         GUILayout.Label("Select Prefabs:", EditorStyles.boldLabel);
@@ -104,20 +112,57 @@ public class DamageDesignerWindow : EditorWindow
             AddPrefabToScene(bridgeOptions, selectedBridgeIndex);
         }
 
-        GUI.enabled = true; // Reset GUI state
+        GUI.enabled = true;
+
+        GUILayout.Space(20);
+        enableSkyManager = EditorGUILayout.Toggle("Enable Sky Manager", enableSkyManager);
+
+        if (enableSkyManager)
+        {
+            if (skyManager == null)
+            {
+                CreateSkyManager();
+            }
+
+            GUILayout.Space(10);
+            GUILayout.Label("Select Skybox:", EditorStyles.boldLabel);
+            selectedSkyboxIndex = EditorGUILayout.Popup("Skybox", selectedSkyboxIndex, skyboxNames);
+
+            GUILayout.Space(5);
+            GUILayout.Label("Sky Speed:", EditorStyles.boldLabel);
+            skySpeed = EditorGUILayout.Slider(skySpeed, 0f, 1f);
+
+            GUI.enabled = (selectedSkyboxIndex >= 0);
+            if (GUILayout.Button("Add Skybox"))
+            {
+                ApplySkybox();
+            }
+            GUI.enabled = true;
+        }
+        else if (skyManager != null)
+        {
+            DestroyImmediate(skyManager);
+        }
     }
 
     private void LoadScenes()
     {
         string[] guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes" });
-        scenePaths = new string[guids.Length];
-        sceneNames = new string[guids.Length];
+        List<string> tempPaths = new List<string>();
+        List<string> tempNames = new List<string>();
 
-        for (int i = 0; i < guids.Length; i++)
+        foreach (string guid in guids)
         {
-            scenePaths[i] = AssetDatabase.GUIDToAssetPath(guids[i]);
-            sceneNames[i] = System.IO.Path.GetFileNameWithoutExtension(scenePaths[i]);
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (System.IO.Path.GetDirectoryName(path).Replace("\\", "/") == "Assets/Scenes")
+            {
+                tempPaths.Add(path);
+                tempNames.Add(System.IO.Path.GetFileNameWithoutExtension(path));
+            }
         }
+
+        scenePaths = tempPaths.ToArray();
+        sceneNames = tempNames.ToArray();
     }
 
     private void LoadPrefabs()
@@ -145,6 +190,36 @@ public class DamageDesignerWindow : EditorWindow
         }
     }
 
+    private void LoadSkyboxMaterials()
+    {
+        string[] guids = AssetDatabase.FindAssets("t:Material", new[] { "Assets/Scenes" });
+        skyboxMaterials = new Material[guids.Length];
+        skyboxNames = new string[guids.Length];
+
+        for (int i = 0; i < guids.Length; i++)
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guids[i]);
+            skyboxMaterials[i] = AssetDatabase.LoadAssetAtPath<Material>(path);
+            skyboxNames[i] = skyboxMaterials[i].name;
+        }
+    }
+
+    private void CreateSkyManager()
+    {
+        skyManager = new GameObject("SkyManager");
+        skyManager.AddComponent<SkyManager>();
+    }
+
+    private void ApplySkybox()
+    {
+        if (skyManager != null && selectedSkyboxIndex >= 0)
+        {
+            RenderSettings.skybox = skyboxMaterials[selectedSkyboxIndex];
+            EditorUtility.SetDirty(RenderSettings.skybox);
+            Debug.Log("Skybox applied: " + skyboxMaterials[selectedSkyboxIndex].name);
+        }
+    }
+
     private void LoadSelectedScene()
     {
         if (scenePaths.Length > 0)
@@ -167,7 +242,6 @@ public class DamageDesignerWindow : EditorWindow
     {
         return scenePaths.Length > 0 && currentLoadedScene == scenePaths[selectedSceneIndex];
     }
-
     private void AddSelectedPrefabsToScene()
     {
         foreach (var prefab in selectedPrefabs)
@@ -182,7 +256,6 @@ public class DamageDesignerWindow : EditorWindow
         }
         selectedPrefabs.Clear();
     }
-
     private void AddPrefabToScene(List<GameObject> prefabList, int selectedIndex)
     {
         if (prefabList.Count > 0)
@@ -197,4 +270,5 @@ public class DamageDesignerWindow : EditorWindow
             }
         }
     }
+
 }
