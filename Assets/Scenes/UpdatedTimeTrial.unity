@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.24122444, g: 0.35793063, b: 0.4399275, a: 1}
+  m_IndirectSpecularColor: {r: 0.43726283, g: 0.5547204, b: 0.54368, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -21694,7 +21694,7 @@ Transform:
   m_GameObject: {fileID: 726697065}
   serializedVersion: 2
   m_LocalRotation: {x: -0.008347047, y: -0.87953925, z: 0.016764287, w: 0.47545758}
-  m_LocalPosition: {x: 8.9594, y: -5.7599, z: 3.2485}
+  m_LocalPosition: {x: 8.9594, y: -5.673, z: 3.2485}
   m_LocalScale: {x: 9.329926, y: 0.031865206, z: 0.50502574}
   m_ConstrainProportionsScale: 0
   m_Children: []
