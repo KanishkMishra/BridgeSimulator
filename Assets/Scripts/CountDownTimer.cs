@@ -59,7 +59,7 @@ public class CountdownTimer : MonoBehaviour
 
                 if (leaderboard != null)
                 {
-                    leaderboard.SaveScores(totalScore, PlayerPrefs.GetString("Username", "PLACEHOLDER"));
+                    leaderboard.SaveScores(totalScore, PlayerPrefs.GetString("Username", "PLAYER"));
                 }
 
                 SceneManager.LoadSceneAsync("EndGame");

@@ -6,6 +6,7 @@ public class UsernameInput : MonoBehaviour
 {
     public TMP_InputField targetInputField;
     public TMP_Text confirmationText;
+    private int maxUsernameLength = 19;
 
     public void Start() {
         if (targetInputField != null)
@@ -16,7 +17,7 @@ public class UsernameInput : MonoBehaviour
 
     public void AddCharacter(string character)
     {
-        if (targetInputField != null)
+        if (targetInputField != null && targetInputField.text.Length < maxUsernameLength)
             targetInputField.text += character;
     }
 
@@ -30,6 +31,13 @@ public class UsernameInput : MonoBehaviour
     {
         if (targetInputField != null)
         {
+            // Ensure name does not exceed the limit
+            if (targetInputField.text.Length > maxUsernameLength)
+            {
+                targetInputField.text = targetInputField.text.Substring(0, maxUsernameLength);
+            }
+
+            // save the Username in use
             PlayerPrefs.SetString("Username", targetInputField.text);
             PlayerPrefs.Save(); 
             

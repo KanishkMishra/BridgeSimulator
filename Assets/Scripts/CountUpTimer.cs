@@ -63,7 +63,7 @@ public class CountUpTimer : MonoBehaviour
 
                 if (totalScore >= TargetScore)
                 {
-                    leaderboard.SaveScores(timeElapsed, PlayerPrefs.GetString("Username", "PLACEHOLDER"));
+                    leaderboard.SaveScores(timeElapsed, PlayerPrefs.GetString("Username", "PLAYER"));
                     EndGame();
                 }
             }
