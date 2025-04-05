@@ -42,6 +42,9 @@ public class LocomotionTeleport : MonoBehaviour
     /// The process of teleporting is represented by a simple state machine, and each of the
     /// possible states are represented by this enum.
     /// </summary>
+    /// 
+    public AudioSource teleportSFX;
+    
     public enum States
     {
         Ready,
@@ -739,6 +742,10 @@ public class LocomotionTeleport : MonoBehaviour
         {
             EnterStateTeleporting();
         }
+        if (teleportSFX != null)
+        {
+            teleportSFX.Play(); 
+        }
 
         // If a handler sets this, it needs to clear it when the transition completes.
         while (IsTransitioning)
@@ -784,10 +791,12 @@ public class LocomotionTeleport : MonoBehaviour
         LogState("PostTeleportState: End");
 
         DeactivateDestination();
+       
 
         // Wait until the next frame to proceed to the next state's coroutine.
         yield return null;
 
+        
         StartCoroutine(ReadyStateCoroutine());
     }
 
@@ -823,6 +832,8 @@ public class LocomotionTeleport : MonoBehaviour
         destRotation =
  destRotation * Quaternion.Euler(0, -LocomotionController.CameraRig.trackingSpace.localEulerAngles.y, 0);
 #endif
+       
+
         if (Teleported != null)
         {
             Teleported(characterTransform, destPosition, destRotation);

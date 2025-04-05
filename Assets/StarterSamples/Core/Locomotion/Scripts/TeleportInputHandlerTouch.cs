@@ -30,6 +30,8 @@ public class TeleportInputHandlerTouch : TeleportInputHandlerHMD
 {
     public Transform LeftHand;
     public Transform RightHand;
+    public AudioSource TeleportSFX;
+    public AudioClip TeleportSoundClip;
 
     /// <summary>
     /// The touch input handler supports three different modes for controlling teleports.
