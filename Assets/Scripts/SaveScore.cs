@@ -17,7 +17,16 @@ public class SaveScore : MonoBehaviour
     private string retrieveScoreURL = "http://129.100.224.119/Inspection/display.php";
 
     string tempName = "";
+    public string TempName()
+    {
+        return tempName;
+    }
     string tempScore = "";
+
+    public string TempScore()
+    {
+        return tempScore;
+    }
 
     public void RetrieveScore()
     {
@@ -45,10 +54,12 @@ public class SaveScore : MonoBehaviour
                 for (int i = 0; i < mc.Count; i++)
                 {
                     if (i % 2 == 0)
-                        tempName += splitData[i];
+                        tempName += splitData[i] + ",";
                     else
-                        tempScore += splitData[i];
+                        tempScore += splitData[i] + ",";
                 }
+                tempName = tempName.TrimEnd(',');
+                tempScore = tempScore.TrimEnd(',');
             }
         }
     }
